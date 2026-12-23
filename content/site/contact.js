@@ -11,7 +11,7 @@ export const socials = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/federico-gentili-009531308",
+    href: "https://www.linkedin.com/in/federico-gentili-it",
     icon: "linkedin",
   },
 ]
