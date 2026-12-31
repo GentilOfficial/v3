@@ -44,10 +44,19 @@ export function proxy(request) {
   }
 
   const requestHeaders = new Headers(request.headers)
-  requestHeaders.set("x-lang", DEFAULT_LOCALE)
-  requestHeaders.set("x-pathname", pathname)
+  const forwardedLang = request.headers.get("x-lang")
+  const forwardedPathname = request.headers.get("x-pathname")
+  requestHeaders.set(
+    "x-lang",
+    isLocale(forwardedLang) ? forwardedLang : DEFAULT_LOCALE,
+  )
+  requestHeaders.set("x-pathname", forwardedPathname ?? pathname)
 
   return NextResponse.next({
     request: { headers: requestHeaders },
   })
+}
+
+export const config = {
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\.[^/]+$).*)"],
 }

@@ -2,7 +2,6 @@
 
 import { cn } from "@/lib/utils"
 import { motion } from "motion/react"
-import GradientText from "./GradientText"
 
 const ease = [0.25, 0.75, 0.25, 1]
 
@@ -54,7 +53,7 @@ export function SectionIntro({
       {eyebrow ? (
         <motion.span
           {...getMotionProps(mode, 0, 18)}
-          className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/40"
+          className="text-sm text-foreground/55"
         >
           {eyebrow}
         </motion.span>
@@ -63,24 +62,16 @@ export function SectionIntro({
       <motion.div {...getMotionProps(mode, 0.04, 24)}>
         <HeadingTag
           className={cn(
-            "text-3xl sm:text-4xl xl:text-5xl",
+            "text-3xl font-medium tracking-[-0.04em] sm:text-4xl xl:text-5xl",
             align === "center" && "text-center",
             titleClassName,
           )}
         >
           <span className="block">{title}&nbsp;</span>
           {subtitle ? (
-            <GradientText
-              colors={[
-                "var(--secondary)",
-                "var(--primary)",
-                "var(--secondary)",
-              ]}
-              animationSpeed={5}
-              className={cn(subtitleClassName)}
-            >
+            <span className={cn("block font-normal text-foreground/65", subtitleClassName)}>
               {subtitle}
-            </GradientText>
+            </span>
           ) : null}
         </HeadingTag>
       </motion.div>

@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE } from "@/config/i18n.config"
-import routes from "@/content/site/routes"
+import routes from "@/content/routes"
 import {
   getLocalizedValue,
   normalizePathname,
@@ -7,46 +7,16 @@ import {
 } from "@/lib/i18n"
 
 const defaultMetadata = {
-  title: "Federico Gentili | Web Developer",
+  title: "Federico Gentili | IT Specialist & Web Developer",
   description: {
-    en: "Modern web experiences, thoughtful interfaces, and production-ready builds. Explore my works, process and ways to collaborate.",
-    it: "Esperienze web moderne, interfacce curate e progetti pronti per la produzione. Scopri i miei lavori, approcci e come collaborare insieme.",
+    en: "IT Specialist and Web Developer based in Italy, with a full-stack background and growing interests in cybersecurity, networks, and secure systems.",
+    it: "IT Specialist e Web Developer con base in Italia, background full-stack e un interesse crescente per cybersecurity, reti e sicurezza dei sistemi.",
   },
 }
 
 export const layout = {
   metadata: {
     home: defaultMetadata,
-    about: {
-      title: {
-        en: "About | Vision, Process, Experience",
-        it: "Chi sono | Visione, metodo, esperienza",
-      },
-      description: {
-        en: "Discover the background, mindset, and working style behind my projects, from product thinking to clean front-end execution.",
-        it: "Scopri il percorso, il modo di pensare e l'approccio al lavoro dietro i miei progetti, tra visione di prodotto e cura del codice.",
-      },
-    },
-    projects: {
-      title: {
-        en: "Projects | Selected Work and Case Studies",
-        it: "Progetti | Lavori selezionati e case study",
-      },
-      description: {
-        en: "A curated selection of my projects, with real interfaces, technical choices, and practical solutions built for the web.",
-        it: "Una selezione curata dei miei progetti, tra interfacce reali, scelte tecniche e soluzioni concrete costruite per il web.",
-      },
-    },
-    contact: {
-      title: {
-        en: "Contacts | Let's Build Something Useful",
-        it: "Contatti | Costruiamo qualcosa di utile",
-      },
-      description: {
-        en: "Have an idea, a collaboration, or a product to improve? Reach me and let's turn it into a clear, well-crafted web experience.",
-        it: "Hai un'idea, una collaborazione o un prodotto da migliorare? Scrivimi e trasformiamolo in un'esperienza web chiara, solida e ben rifinita.",
-      },
-    },
     error: {
       title: {
         en: "Page Not Found | Federico Gentili",
@@ -63,10 +33,6 @@ export const layout = {
     homeAriaLabel: {
       en: "Go to homepage",
       it: "Vai alla home",
-    },
-    dropdownPrefix: {
-      en: "View",
-      it: "Visualizza",
     },
     toggleTitle: {
       en: "Toggle navigation links",
@@ -107,7 +73,7 @@ export const layout = {
   },
   opengraph: {
     title: "Federico Gentili",
-    subtitle: "Web Developer",
+    subtitle: "IT Specialist | Web Developer",
     logoAlt: "Logo",
   },
 }

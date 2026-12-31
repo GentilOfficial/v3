@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 
-import { layout } from "@/content/site"
+import { layout } from "@/content"
 import { ImageResponse } from "next/og"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"

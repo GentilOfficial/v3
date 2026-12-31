@@ -1,124 +1,81 @@
 'use client'
 
-import Divider from '@/components/ui/Divider'
-import GradientText from '@/components/ui/GradientText'
-import { useLoading } from '@/providers/LoadingProvider'
-import { motion, useInView } from 'motion/react'
+import { Button } from '@/components/ui/button'
+import { Compass, Linkedin, Mail } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import dynamic from 'next/dynamic'
-import { useRef } from 'react'
-import { SiGithub, SiJavascript, SiLaravel, SiNextdotjs, SiReact, SiTailwindcss } from 'react-icons/si'
+import Link from 'next/link'
 
-const TechStackLoop = dynamic(() => import('@/components/ui/TechStackLoop'))
 const Globe = dynamic(() => import('@/components/ui/globe').then((mod) => mod.Globe))
 
-const TECH_ICON_MAP = {
-  nextjs: SiNextdotjs,
-  react: SiReact,
-  tailwindcss: SiTailwindcss,
-  laravel: SiLaravel,
-  github: SiGithub,
-  javascript: SiJavascript,
-}
-
-const ease = [0.25, 0.75, 0.25, 1]
-
-export default function HeroSection({ content }) {
-  const { isLoading } = useLoading()
+export default function HeroSection({ content, emailAddress }) {
   const { theme, systemTheme } = useTheme()
-  const fadeUp = (delay = 0) => ({
-    initial: { opacity: 0, y: 28, filter: 'blur(8px)' },
-    animate: isLoading ? {} : { opacity: 1, y: 0, filter: 'blur(0px)' },
-    transition: { duration: 0.9, ease, delay },
-  })
 
-  const { title, subtitle, description, techStackIcons, availableForWork, techStackLoopAriaLabel } = content
-  const renderedTechStackIcons = techStackIcons
-    .map((item) => {
-      const Icon = TECH_ICON_MAP[item.icon]
-      if (!Icon) return null
-      return {
-        ...item,
-        node: <Icon />,
-      }
-    })
-    .filter(Boolean)
-  const terminalRef = useRef(null)
-  const terminalInView = useInView(terminalRef, { once: true })
-
+  const {
+    title,
+    subtitle,
+    linkedinUrl,
+    coordinates,
+    description,
+    primaryAction,
+    secondaryAction,
+  } = content
   const isDark = theme === 'dark' || (theme === 'system' && systemTheme === 'dark')
 
   const globeColors = {
-    baseColor: [0.985, 0.985, 0.985],
-    glowColor: isDark ? [0.25, 0.25, 0.25] : [0.75, 0.75, 0.75],
-    markerColor: isDark ? [251 / 255, 100 / 255, 21 / 255] : [232 / 255, 124 / 255, 54 / 255],
+    baseColor: isDark ? [0.43, 0.31, 0.22] : [0.96, 0.95, 0.93],
+    glowColor: isDark ? [0.42, 0.22, 0.12] : [1, 0.78, 0.6],
+    markerColor: [0.98, 0.39, 0.1],
   }
 
   return (
-    <section className="relative flex flex-col lg:flex-row gap-6 min-h-200 pb-20 md:pb-24">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 2, ease }}
-        className="pointer-events-none absolute bg-primary/5 top-0 left-0 md:-left-16 w-60 h-60 md:w-120 md:h-120 rounded-full blur-[60px] md:blur-[120px] -z-10"
-      />
-
-      <div className="flex flex-col gap-8 flex-1 justify-center text-center lg:text-start py-8">
-        <motion.div {...fadeUp(0)} className="flex items-center gap-2 w-fit mx-auto lg:mx-0">
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-            <span className="relative inline-flex size-2 rounded-full bg-primary" />
+    <section className="relative grid grid-cols-1 gap-8 py-8 md:py-12 lg:min-h-[38rem] lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:gap-12">
+      <div className="flex min-w-0 flex-col items-start gap-7">
+        <h1 className="max-w-3xl font-semibold leading-[0.94]">
+          <span className="block whitespace-nowrap text-[clamp(2rem,8vw,5.75rem)] tracking-[-0.065em] sm:text-[clamp(2.5rem,7vw,5.75rem)] lg:text-[clamp(3.25rem,5vw,5.5rem)]">
+            {title}
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/40">
-            {availableForWork}
+          <span className="mt-3 block whitespace-nowrap font-medium text-[clamp(1.125rem,3.5vw,2.75rem)] leading-none tracking-[-0.025em] text-primary">
+            {subtitle}
           </span>
-        </motion.div>
-
-        <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl leading-[1.08]">
-          <motion.span {...fadeUp(0.1)} className="block">
-            {title}&nbsp;
-          </motion.span>
-          <motion.span {...fadeUp(0.22)} className="block mt-1">
-            <GradientText colors={['var(--secondary)', 'var(--primary)', 'var(--secondary)']} animationSpeed={5}>
-              {subtitle}
-            </GradientText>
-          </motion.span>
         </h1>
 
-        <motion.p {...fadeUp(0.36)} className="text-foreground/60 mx-auto max-w-xl lg:mx-0 text-md lg:text-base">
+        <p className="max-w-xl text-base leading-relaxed text-foreground/65 md:text-lg">
           {description}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, scaleX: 0.4 }}
-          animate={isLoading ? {} : { opacity: 1, scaleX: 1 }}
-          transition={{ duration: 0.9, ease, delay: 0.48 }}
-          style={{ originX: 0 }}
-        >
-          <Divider className="mx-auto lg:mx-0" />
-        </motion.div>
-
-        <motion.div {...fadeUp(0.56)}>
-          <TechStackLoop
-            icons={renderedTechStackIcons}
-            ariaLabel={techStackLoopAriaLabel}
-            className="mx-auto lg:mx-0"
-          />
-        </motion.div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button asChild size="lg">
+            <Link
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Linkedin aria-hidden="true" />
+              {primaryAction}
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href={`mailto:${emailAddress}`}>
+              <Mail aria-hidden="true" />
+              {secondaryAction}
+            </Link>
+          </Button>
+        </div>
       </div>
 
-      <div className="flex-1 flex items-center justify-center lg:justify-end min-h-100">
-        <motion.div
-          ref={terminalRef}
-          initial={{ opacity: 0, y: 32, filter: 'blur(10px)' }}
-          animate={
-            !isLoading && terminalInView
-              ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-              : { opacity: 0, y: 32, filter: 'blur(10px)' }
-          }
-          transition={{ duration: 1, ease, delay: 0.5 }}
-          className="relative w-full aspect-square max-w-lg flex items-center justify-center"
-        >
+      <div className="relative mx-auto flex aspect-square w-full min-w-0 max-w-[34rem] items-center justify-center lg:mx-0 lg:justify-self-end">
+        <div aria-hidden="true" className="absolute inset-[8%] rounded-full border border-primary/15" />
+        <div aria-hidden="true" className="absolute inset-[18%] rounded-full border border-dashed border-primary/20" />
+        <div className="relative aspect-square w-full">
+          <div
+            className="absolute bottom-[8%] right-[7%] z-10 inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/65 px-3 py-1.5 text-foreground/65 backdrop-blur-sm"
+          >
+            <Compass className="size-4 shrink-0 text-primary/75" aria-hidden="true" />
+            <span className="font-mono text-sm font-medium tracking-[0.04em]">
+              {coordinates}
+            </span>
+          </div>
           <Globe
             config={{
               width: 800,
@@ -129,15 +86,16 @@ export default function HeroSection({ content }) {
               dark: isDark ? 1 : 0,
               diffuse: 1.2,
               mapSamples: 8000,
-              mapBrightness: isDark ? 1.2 : 1.5,
+              mapBrightness: 1.5,
               baseColor: globeColors.baseColor,
               markerColor: globeColors.markerColor,
               glowColor: globeColors.glowColor,
               markers: [{ location: [44.8333, 11.6166], size: 0.25 }],
             }}
           />
-        </motion.div>
+        </div>
       </div>
+
     </section>
   )
 }

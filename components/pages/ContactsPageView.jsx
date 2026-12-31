@@ -2,34 +2,41 @@
 
 import { SectionIntro } from "@/components/ui/SectionIntro"
 import { SpotlightInfoCard } from "@/components/ui/SpotlightInfoCard"
-import SurfacePanel from "@/components/ui/SurfacePanel"
 import { Button } from "@/components/ui/button"
 import { Check, Copy, ExternalLink, Mail, Send } from "lucide-react"
 import { motion } from "motion/react"
 import Link from "next/link"
 import { useState } from "react"
-import { SiGithub, SiInstagram, SiLinkedin, SiTelegram } from "react-icons/si"
+import { SiGithub, SiInstagram, SiTelegram } from "react-icons/si"
+import { FaLinkedin } from "react-icons/fa6"
 
 const SOCIAL_ICON_MAP = {
   github: SiGithub,
-  linkedin: SiLinkedin,
+  linkedin: FaLinkedin,
   instagram: SiInstagram,
   telegram: SiTelegram,
 }
 
 export default function ContactsPageView({ content, emailAddress, socials }) {
   const [emailCopied, setEmailCopied] = useState(false)
+  const [copyError, setCopyError] = useState(false)
   const emailHref = emailAddress ? `mailto:${emailAddress}` : null
 
   const handleCopyEmail = async () => {
-    if (!emailAddress || !navigator?.clipboard) return
+    if (!emailAddress) return
+
+    if (!navigator.clipboard) {
+      setCopyError(true)
+      return
+    }
 
     try {
       await navigator.clipboard.writeText(emailAddress)
       setEmailCopied(true)
+      setCopyError(false)
       setTimeout(() => setEmailCopied(false), 1600)
     } catch {
-      // Ignore clipboard errors (permissions/context)
+      setCopyError(true)
     }
   }
 
@@ -51,24 +58,17 @@ export default function ContactsPageView({ content, emailAddress, socials }) {
     .filter(Boolean)
 
   return (
-    <section className="relative py-6 md:py-10">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.85 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.1, ease: [0.25, 0.75, 0.25, 1] }}
-        className="pointer-events-none absolute -top-20 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/10 blur-[90px]"
-      />
-
+    <section className="relative py-20 md:py-24" id="contacts">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
         <SectionIntro
           eyebrow={content.eyebrow}
           title={content.title}
           subtitle={content.subtitle}
           description={content.description}
-          align="center"
+          align="left"
           mode="enter"
-          titleAs="h1"
-          titleClassName="text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl"
+          titleAs="h2"
+          titleClassName="text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl"
         />
 
         <motion.div
@@ -79,17 +79,8 @@ export default function ContactsPageView({ content, emailAddress, socials }) {
             ease: [0.25, 0.75, 0.25, 1],
             delay: 0.1,
           }}
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
-          <SurfacePanel className="px-3.5 py-3 text-xs text-foreground/55 sm:col-span-2 lg:col-span-4">
-            <span className="font-mono uppercase tracking-[0.14em]">
-              {content.cards.label}
-            </span>
-            <p className="mt-1 text-sm text-foreground/65">
-              {content.cards.availability}
-            </p>
-          </SurfacePanel>
-
           {emailAddress ? (
             <div className="relative h-full">
               <SpotlightInfoCard
@@ -100,6 +91,11 @@ export default function ContactsPageView({ content, emailAddress, socials }) {
                 <p className="break-all text-sm text-foreground/55">
                   {emailAddress}
                 </p>
+                {copyError ? (
+                  <p role="status" className="mt-2 text-xs text-destructive">
+                    {content.actions.copyFailed}
+                  </p>
+                ) : null}
               </SpotlightInfoCard>
               <div className="absolute top-3 right-3 z-20 flex items-center gap-1">
                 <Button

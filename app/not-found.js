@@ -1,5 +1,5 @@
 import NotFoundPageView from "@/components/pages/NotFoundPageView"
-import { notFoundPage } from "@/content/site"
+import { notFoundPage } from "@/content"
 import { getCurrentLang } from "@/lib/content/get-current-lang"
 import { getLocalizedValue } from "@/lib/i18n"
 

@@ -1,15 +1,8 @@
-import ExperienceTimeline from "@/components/sections/about/ExperienceTimeline"
-import { experiencesPage } from "@/content/site"
 import { getCurrentLang } from "@/lib/content/get-current-lang"
-import { getLocalizedValue } from "@/lib/i18n"
+import { localizePath } from "@/lib/i18n"
+import { redirect } from "next/navigation"
 
 export default async function AboutPage() {
   const lang = await getCurrentLang()
-
-  return (
-    <ExperienceTimeline
-      lang={lang}
-      content={getLocalizedValue(experiencesPage, lang)}
-    />
-  )
+  redirect(localizePath("/", lang))
 }

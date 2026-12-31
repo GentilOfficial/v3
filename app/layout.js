@@ -5,15 +5,17 @@ import { Footer } from "@/components/layout/Footer"
 import LayoutInner from "@/components/layout/LayoutInner"
 import Navbar from "@/components/layout/Navbar"
 import CustomCursor from "@/components/ui/CustomCursor"
-import PagePreloader from "@/components/ui/PagePreloader"
 import { DEFAULT_LOCALE, isLocale } from "@/config/i18n.config"
-import { footer as footerContent, layout as layoutContent, routes, preloader as preloaderContent } from "@/content/site"
-import { getLayoutMetadata } from "@/content/site/layout"
-import { getLocalizedRoutes, getLocalizedValue } from "@/lib/i18n"
+import {
+  footer as footerContent,
+  layout as layoutContent,
+} from "@/content"
+import { getLayoutMetadata } from "@/content/layout"
+import { getLocalizedValue } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import LenisScroll from "@/providers/LenisScroll"
 import { ThemeProvider } from "@/providers/ThemeProvider"
-import { LoadingProvider } from "@/providers/LoadingProvider"
+import { MotionConfig } from "motion/react"
 import localFont from "next/font/local"
 import { headers } from "next/headers"
 import "./globals.css"
@@ -61,8 +63,6 @@ export default async function RootLayout({ children }) {
   const currentLang = isLocale(headerLang) ? headerLang : DEFAULT_LOCALE
   const localizedLayout = getLocalizedValue(layoutContent, currentLang)
   const localizedFooter = getLocalizedValue(footerContent, currentLang)
-  const localizedRoutes = getLocalizedRoutes(routes, currentLang)
-  const localizedPreloader = getLocalizedValue(preloaderContent, currentLang)
 
   return (
     <html
@@ -71,16 +71,14 @@ export default async function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <body className="font-sans antialiased flex flex-col min-h-screen">
-        <ThemeProvider>
-          <LoadingProvider>
+        <MotionConfig reducedMotion="user">
+          <ThemeProvider>
             <LenisScroll />
             <LayoutInner>
-              <PagePreloader content={localizedPreloader} />
               <CustomCursor />
               <Navbar
                 lang={currentLang}
                 localizedLayout={localizedLayout}
-                localizedRoutes={localizedRoutes}
               />
               <main className="relative mx-auto max-w-7xl px-8 pt-32 pb-16 flex-1 w-full">
                 <DynamicGridPattern />
@@ -89,13 +87,13 @@ export default async function RootLayout({ children }) {
               <Footer
                 localizedFooter={localizedFooter}
                 localizedLayout={localizedLayout}
-                localizedRoutes={localizedRoutes}
+                lang={currentLang}
               />
               <BottomBlur />
               <ConsoleSignature signature={localizedLayout.console.signature} />
             </LayoutInner>
-          </LoadingProvider>
-        </ThemeProvider>
+          </ThemeProvider>
+        </MotionConfig>
       </body>
     </html>
   )
