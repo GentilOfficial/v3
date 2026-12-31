@@ -1,14 +1,14 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { Compass, Linkedin, Mail } from 'lucide-react'
+import { Compass, Linkedin } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 
 const Globe = dynamic(() => import('@/components/ui/globe').then((mod) => mod.Globe))
 
-export default function HeroSection({ content, emailAddress }) {
+export default function HeroSection({ content }) {
   const { theme, systemTheme } = useTheme()
 
   const {
@@ -56,8 +56,7 @@ export default function HeroSection({ content, emailAddress }) {
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href={`mailto:${emailAddress}`}>
-              <Mail aria-hidden="true" />
+            <Link href="#contacts">
               {secondaryAction}
             </Link>
           </Button>

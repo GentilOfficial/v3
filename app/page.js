@@ -16,7 +16,6 @@ export default async function HomePage() {
     <>
       <HeroSection
         content={getLocalizedValue(hero, lang)}
-        emailAddress={contactEmail}
       />
       <ContactsPageView
         content={getLocalizedValue(contact, lang)}

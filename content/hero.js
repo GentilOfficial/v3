@@ -10,11 +10,11 @@ export const hero = {
     it: "Il mio percorso parte dallo sviluppo web full-stack e si amplia verso sistemi IT, reti e cybersecurity, con un focus sulla sicurezza informatica e sull'hardening dei sistemi.",
   },
   primaryAction: {
-    en: 'View LinkedIn profile',
-    it: 'Visita il profilo LinkedIn',
+    en: 'LinkedIn profile',
+    it: 'Profilo LinkedIn',
   },
   secondaryAction: {
-    en: 'Email me',
-    it: 'Scrivimi via email',
+    en: 'Contact me',
+    it: 'Contattami',
   },
 }
